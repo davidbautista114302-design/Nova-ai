@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101321">
+<title>NOVA AI</title>
+<style>
+:root{--bg:#101321;--panel:#171b2c;--panel2:#20263a;--text:#f4f5fb;--muted:#a3abc2;--accent:#9b8cff;--line:#2b3148}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.app{display:flex;min-height:100vh}.sidebar{width:260px;background:#0c0f1b;border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:20px;letter-spacing:.3px}.logo{height:38px;width:38px;border-radius:13px;background:linear-gradient(135deg,#8174ff,#b7a8ff);display:grid;place-items:center;color:#101321;font-weight:900;font-size:21px}
+.new{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 13px;border-radius:12px;text-align:left;font-weight:600;cursor:pointer}.hint{color:var(--muted);font-size:12px;margin-top:auto}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}.top{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}.model{font-size:13px;color:var(--muted)}.pill{font-size:11px;border:1px solid #4b456e;color:#c5bcff;border-radius:30px;padding:4px 9px}
+.content{width:min(850px,100%);margin:0 auto;padding:38px 22px 22px;flex:1;display:flex;flex-direction:column}.welcome{margin:auto auto 28px;text-align:center;max-width:620px}.welcome h1{font-size:clamp(30px,5vw,44px);margin:12px 0 8px;letter-spacing:-1.5px}.welcome p{color:var(--muted);margin:0}.spark{font-size:35px;color:var(--accent)}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:25px}.suggestion{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;text-align:left;color:var(--text);cursor:pointer}.suggestion b{display:block;font-size:13px}.suggestion span{font-size:12px;color:var(--muted)}
+.messages{display:flex;flex-direction:column;gap:18px;padding-bottom:22px}.msg{max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#303653;border-radius:18px 18px 5px 18px;padding:12px 15px}.msg.assistant{align-self:flex-start;padding:5px 4px}.label{font-size:11px;color:var(--muted);margin-bottom:5px}
+.composer-wrap{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 18%);padding:18px 0 8px}.composer{display:flex;align-items:flex-end;gap:10px;background:var(--panel);border:1px solid #3a4059;border-radius:18px;padding:10px}.composer textarea{flex:1;resize:none;max-height:150px;min-height:28px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:5px}.send{background:var(--accent);border:0;color:#101321;font-weight:800;border-radius:12px;width:40px;height:40px;cursor:pointer}.send:disabled{opacity:.4}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:9px}
+.mobile-brand{display:none}
+@media(max-width:680px){.sidebar{display:none}.top{padding:0 15px}.content{padding:24px 15px 14px}.mobile-brand{display:flex;align-items:center;gap:8px;font-weight:700}.welcome{margin-top:22vh}.suggestions{grid-template-columns:1fr}.msg{max-width:94%}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar">
+  <div class="brand"><div class="logo">N</div>NOVA AI</div>
+  <button class="new" id="newChat">＋ New chat</button>
+  <div style="color:var(--muted);font-size:12px">YOUR AI WORKSPACE</div>
+  <div style="color:var(--muted);font-size:13px">Version 1.0 prototype</div>
+  <div class="hint">NOVA AI is your project. This starter runs in demo mode until a secure AI backend is connected.</div>
+ </aside>
+ <main class="main">
+  <header class="top">
+   <div class="mobile-brand"><div class="logo" style="height:30px;width:30px;border-radius:10px;font-size:17px">N</div>NOVA AI</div>
+   <div class="model">Assistant <span class="pill">DEMO MODE</span></div>
+   <button id="clear" class="new" style="padding:7px 10px;font-size:12px">Clear chat</button>
+  </header>
+  <section class="content">
+   <div id="welcome" class="welcome">
+    <div class="spark">✳</div>
+    <h1>What can I help you with?</h1>
+    <p>Ask a question, explore an idea, or start creating something.</p>
+    <div class="suggestions">
+     <button class="suggestion" data-prompt="Help me create a simple website from scratch."><b>⌘ Build something</b><span>Plan a website or app</span></button>
+     <button class="suggestion" data-prompt="Explain artificial intelligence in simple terms."><b>✧ Learn something</b><span>Understand a new topic</span></button>
+     <button class="suggestion" data-prompt="Write an exciting 60-second Tagalog story about Berto."><b>✎ Write a story</b><span>Create scripts and ideas</span></button>
+     <button class="suggestion" data-prompt="Help me make a realistic step-by-step plan for a small business."><b>◇ Make a plan</b><span>Turn an idea into steps</span></button>
+    </div>
+   </div>
+   <div id="messages" class="messages"></div>
+   <div class="composer-wrap">
+    <div class="composer">
+     <textarea id="prompt" rows="1" placeholder="Message NOVA AI…"></textarea>
+     <button class="send" id="send" aria-label="Send">↑</button>
+    </div>
+    <div class="foot">NOVA AI can make mistakes. Check important information.</div>
+   </div>
+  </section>
+ </main>
+</div>
+<script>
+const messagesEl=document.getElementById('messages'),welcome=document.getElementById('welcome'),input=document.getElementById('prompt'),sendBtn=document.getElementById('send');
+let history=[];
+function addMessage(role,text){welcome.style.display='none';const el=document.createElement('div');el.className='msg '+role;const label=document.createElement('div');label.className='label';label.textContent=role==='user'?'You':'NOVA AI';const body=document.createElement('div');body.textContent=text;el.append(label,body);messagesEl.appendChild(el);window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});return el}
+function demoReply(q){return "Thanks for trying NOVA AI! This is the Version 1.0 interface running in DEMO MODE.\\n\\nYour message was: “"+q+"”\\n\\nThe chat design is working, but a real AI model has not been connected yet. The next step is to create a small secure backend and connect an eligible free AI API. Never paste a secret API key into this public HTML file.\\n\\nNOVA AI development plan:\\n1. Connect a free model/API where available.\\n2. Add secure server-side API key storage.\\n3. Add conversation memory and chat history.\\n4. Publish the website for Android and PC."}
+function send(){const q=input.value.trim();if(!q)return;addMessage('user',q);history.push({role:'user',content:q});input.value='';input.style.height='auto';sendBtn.disabled=true;const loading=addMessage('assistant','NOVA is preparing a demo response…');setTimeout(()=>{loading.lastChild.textContent=demoReply(q);history.push({role:'assistant',content:loading.lastChild.textContent});sendBtn.disabled=false},450)}
+sendBtn.addEventListener('click',send);
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,150)+'px'});
+document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;send()}));
+function reset(){messagesEl.innerHTML='';history=[];welcome.style.display='block';input.value=''}
+document.getElementById('newChat').addEventListener('click',reset);document.getElementById('clear').addEventListener('click',reset);
+</script>
+</body>
+</html>
