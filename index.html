@@ -2,74 +2,191 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101321">
-<title>NOVA AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="NOVA ANIMATE AI — story to storyboard studio">
+<title>NOVA ANIMATE AI — Story Studio</title>
 <style>
-:root{--bg:#101321;--panel:#171b2c;--panel2:#20263a;--text:#f4f5fb;--muted:#a3abc2;--accent:#9b8cff;--line:#2b3148}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-.app{display:flex;min-height:100vh}.sidebar{width:260px;background:#0c0f1b;border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:20px;letter-spacing:.3px}.logo{height:38px;width:38px;border-radius:13px;background:linear-gradient(135deg,#8174ff,#b7a8ff);display:grid;place-items:center;color:#101321;font-weight:900;font-size:21px}
-.new{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 13px;border-radius:12px;text-align:left;font-weight:600;cursor:pointer}.hint{color:var(--muted);font-size:12px;margin-top:auto}
-.main{flex:1;display:flex;flex-direction:column;min-width:0}.top{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}.model{font-size:13px;color:var(--muted)}.pill{font-size:11px;border:1px solid #4b456e;color:#c5bcff;border-radius:30px;padding:4px 9px}
-.content{width:min(850px,100%);margin:0 auto;padding:38px 22px 22px;flex:1;display:flex;flex-direction:column}.welcome{margin:auto auto 28px;text-align:center;max-width:620px}.welcome h1{font-size:clamp(30px,5vw,44px);margin:12px 0 8px;letter-spacing:-1.5px}.welcome p{color:var(--muted);margin:0}.spark{font-size:35px;color:var(--accent)}
-.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:25px}.suggestion{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;text-align:left;color:var(--text);cursor:pointer}.suggestion b{display:block;font-size:13px}.suggestion span{font-size:12px;color:var(--muted)}
-.messages{display:flex;flex-direction:column;gap:18px;padding-bottom:22px}.msg{max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#303653;border-radius:18px 18px 5px 18px;padding:12px 15px}.msg.assistant{align-self:flex-start;padding:5px 4px}.label{font-size:11px;color:var(--muted);margin-bottom:5px}
-.composer-wrap{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 18%);padding:18px 0 8px}.composer{display:flex;align-items:flex-end;gap:10px;background:var(--panel);border:1px solid #3a4059;border-radius:18px;padding:10px}.composer textarea{flex:1;resize:none;max-height:150px;min-height:28px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:5px}.send{background:var(--accent);border:0;color:#101321;font-weight:800;border-radius:12px;width:40px;height:40px;cursor:pointer}.send:disabled{opacity:.4}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:9px}
-.mobile-brand{display:none}
-@media(max-width:680px){.sidebar{display:none}.top{padding:0 15px}.content{padding:24px 15px 14px}.mobile-brand{display:flex;align-items:center;gap:8px;font-weight:700}.welcome{margin-top:22vh}.suggestions{grid-template-columns:1fr}.msg{max-width:94%}}
+:root{color-scheme:dark;--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#252d40;--muted:#929bb0;--text:#f3f5fb;--accent:#8b7cff;--accent2:#42d6c5;--danger:#ff7185;--good:#56d69a;--shadow:0 18px 50px #0007}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#29245a55,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}.app{max-width:1440px;margin:auto;min-height:100vh;padding:18px 18px 100px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8b7cff,#42d6c5);display:grid;place-items:center;color:#080a12;font-weight:1000;font-size:19px;box-shadow:0 8px 30px #8b7cff44}.brand h1{font-size:16px;letter-spacing:.12em;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.04em}.top-actions{display:flex;align-items:center;gap:8px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px}.status-dot{display:inline-block;width:7px;height:7px;background:var(--good);border-radius:50%;margin-right:6px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px;font-weight:650;transition:.18s}.btn:hover{transform:translateY(-1px);border-color:#6258ad}.btn.primary{background:linear-gradient(135deg,#8b7cff,#6d62dc);border:0;color:white;box-shadow:0 8px 24px #7164e944}.btn.ghost{background:transparent}.btn.danger{color:var(--danger)}.btn.small{padding:7px 10px;font-size:12px;border-radius:9px}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}.sidebar{align-self:start;position:sticky;top:14px;background:#0e121d;border:1px solid var(--line);border-radius:18px;padding:12px}.nav-label{font-size:10px;color:#66718a;letter-spacing:.16em;font-weight:800;padding:10px 10px 6px}.nav{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:11px 10px;background:transparent;border:0;color:#aeb7ca;border-radius:11px;margin:2px 0}.nav.active,.nav:hover{background:#24213d;color:#fff}.nav .ico{width:20px;text-align:center}.side-note{margin:14px 4px 3px;padding:12px;border:1px solid #343052;border-radius:12px;background:#17162a;color:#bdb8e8;font-size:12px}.main{min-width:0}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:3px 2px 18px}.eyebrow{color:var(--accent2);font-size:10px;font-weight:850;letter-spacing:.18em}.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.12;margin:6px 0}.hero p{margin:6px 0 0;color:var(--muted);max-width:600px}.hero-actions{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:15px}.card{background:linear-gradient(180deg,#141a29,#101522);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.card h3{font-size:15px;margin:0}.card-sub{color:var(--muted);font-size:12px;margin-top:3px}.field{display:block;margin:12px 0}.field label{display:flex;justify-content:space-between;gap:8px;color:#b8c0d1;font-size:12px;font-weight:700;margin-bottom:7px}.hint{color:#737f98;font-weight:400}.input,textarea,select{width:100%;background:#0b101b;color:var(--text);border:1px solid #2a3449;border-radius:11px;padding:11px 12px;outline:none}.input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff20}textarea{resize:vertical;min-height:180px;line-height:1.55}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{background:#0c111d;border:1px solid var(--line);color:#aeb7ca;border-radius:9px;padding:8px 11px;font-size:12px}.seg button.selected{background:#29244b;border-color:#7367d5;color:white}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.stat{padding:10px;background:#0b101b;border:1px solid var(--line);border-radius:11px}.stat b{display:block;font-size:20px}.stat span{color:var(--muted);font-size:10px}.scene-list{display:grid;gap:10px}.scene{background:#0b101b;border:1px solid var(--line);border-radius:13px;padding:13px}.scene-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.scene-title{font-weight:800;font-size:13px}.scene-meta{font-size:11px;color:var(--accent2)}.scene textarea{min-height:70px;font-size:13px}.scene .field{margin:8px 0}.scene-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}.empty{border:1px dashed #39445c;border-radius:13px;padding:25px;text-align:center;color:var(--muted)}.empty b{display:block;color:#dbe0ec;margin-bottom:5px}.character-list{display:grid;gap:9px}.character{display:flex;align-items:flex-start;gap:10px;background:#0b101b;border:1px solid var(--line);border-radius:12px;padding:11px}.avatar{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:linear-gradient(135deg,#39325f,#174e55);display:grid;place-items:center;font-size:19px}.character-main{flex:1;min-width:0}.character-main b{font-size:13px}.character-main p{margin:3px 0 0;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.character-actions{display:flex;gap:5px}.muted{color:var(--muted)}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#20283a;border:1px solid #46516b;color:white;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;box-shadow:var(--shadow);max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:18px;z-index:30}.modal-backdrop.open{display:grid}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#121827;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.modal h3{margin:0 0 5px}.modal p{margin:0 0 14px;color:var(--muted);font-size:12px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.mobile-tabs{display:none}.footer{color:#66718a;text-align:center;font-size:11px;padding:20px}.tag{font-size:10px;color:#bfb8ff;background:#29244b;border:1px solid #423a72;border-radius:99px;padding:4px 8px}.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:none}.grid{grid-template-columns:1fr}.app{padding:12px 12px 90px}.hero{align-items:flex-start;flex-direction:column}.hero-actions{width:100%}.hero-actions .btn{flex:1}.topbar{padding-bottom:14px}.mobile-tabs{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0c101bF2;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:15}.mobile-tabs button{border:0;background:transparent;color:#929bb0;font-size:10px;display:grid;gap:3px;justify-items:center;padding:4px 9px}.mobile-tabs button.active{color:#c5bdff}.mobile-tabs span{font-size:18px}.pill.api{display:none}}
+@media(min-width:901px){.app{padding-bottom:30px}}
 </style>
 </head>
 <body>
 <div class="app">
- <aside class="sidebar">
-  <div class="brand"><div class="logo">N</div>NOVA AI</div>
-  <button class="new" id="newChat">＋ New chat</button>
-  <div style="color:var(--muted);font-size:12px">YOUR AI WORKSPACE</div>
-  <div style="color:var(--muted);font-size:13px">Version 1.0 prototype</div>
-  <div class="hint">NOVA AI is your project. This starter runs in demo mode until a secure AI backend is connected.</div>
- </aside>
- <main class="main">
-  <header class="top">
-   <div class="mobile-brand"><div class="logo" style="height:30px;width:30px;border-radius:10px;font-size:17px">N</div>NOVA AI</div>
-   <div class="model">Assistant <span class="pill">DEMO MODE</span></div>
-   <button id="clear" class="new" style="padding:7px 10px;font-size:12px">Clear chat</button>
+  <header class="topbar">
+    <div class="brand"><div class="logo">N</div><div><h1>NOVA ANIMATE AI</h1><small>STORY-TO-STORYBOARD STUDIO</small></div></div>
+    <div class="top-actions"><span class="pill api" id="apiStatus"><span class="status-dot"></span>Local mode</span><button class="btn small ghost" id="settingsBtn">⚙ Settings</button></div>
   </header>
-  <section class="content">
-   <div id="welcome" class="welcome">
-    <div class="spark">✳</div>
-    <h1>What can I help you with?</h1>
-    <p>Ask a question, explore an idea, or start creating something.</p>
-    <div class="suggestions">
-     <button class="suggestion" data-prompt="Help me create a simple website from scratch."><b>⌘ Build something</b><span>Plan a website or app</span></button>
-     <button class="suggestion" data-prompt="Explain artificial intelligence in simple terms."><b>✧ Learn something</b><span>Understand a new topic</span></button>
-     <button class="suggestion" data-prompt="Write an exciting 60-second Tagalog story about Berto."><b>✎ Write a story</b><span>Create scripts and ideas</span></button>
-     <button class="suggestion" data-prompt="Help me make a realistic step-by-step plan for a small business."><b>◇ Make a plan</b><span>Turn an idea into steps</span></button>
-    </div>
-   </div>
-   <div id="messages" class="messages"></div>
-   <div class="composer-wrap">
-    <div class="composer">
-     <textarea id="prompt" rows="1" placeholder="Message NOVA AI…"></textarea>
-     <button class="send" id="send" aria-label="Send">↑</button>
-    </div>
-    <div class="foot">NOVA AI can make mistakes. Check important information.</div>
-   </div>
-  </section>
- </main>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav active" data-target="studio"><span class="ico">✦</span> Story Studio</button>
+      <button class="nav" data-target="scenes"><span class="ico">▤</span> Storyboard</button>
+      <button class="nav" data-target="characters"><span class="ico">♙</span> Characters</button>
+      <button class="nav" data-target="projects"><span class="ico">▣</span> Projects</button>
+      <div class="nav-label">TOOLS</div>
+      <button class="nav" id="exportBtn"><span class="ico">⇩</span> Export project</button>
+      <div class="side-note"><b>V1 • Story Studio</b><br>Turn your script into an editable scene plan. Connect a secure AI Worker in Settings.</div>
+    </aside>
+    <main class="main">
+      <section class="hero" id="studio">
+        <div><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h2>Bring your story to life.</h2><p>Write a story, generate a scene-by-scene storyboard, and organize your characters in one place.</p></div>
+        <div class="hero-actions"><button class="btn" id="newProjectBtn">＋ New project</button><button class="btn primary" id="generateBtn">✦ Generate storyboard</button></div>
+      </section>
+      <div class="grid">
+        <section class="card">
+          <div class="card-head"><div><h3>01 / Story editor</h3><div class="card-sub">Paste your narration or write a new story.</div></div><span class="tag">SCRIPT</span></div>
+          <div class="field"><label for="projectName">Project name</label><input class="input" id="projectName" maxlength="80" value="Berto — The Wardrobe Mystery"></div>
+          <div class="field"><label for="storyInput">Your story <span class="hint" id="wordCount">0 words</span></label><textarea id="storyInput" placeholder="Paste your story here...">Alas-dose ng gabi nang makarinig si Berto ng tatlong katok mula sa loob ng kanyang aparador. Dahan-dahan siyang lumapit at nagtanong, “Sino ’yan?” May sumagot, “Berto, buksan mo.” Pagbukas niya, walang tao. Biglang may bumulong sa likod niya, “Bro, ang tagal mo naman!” Paglingon niya, nakita niya ang sarili niya. Parehong mukha at damit, pero may sinabing nakakagulat: “May utang kang sampung libo sa akin!” Napasigaw si Berto at biglang nagising. Panaginip lang pala. Pero may sulat sa tabi ng kama: “Huwag kang matulog ulit.”</textarea></div>
+          <div class="row">
+            <div class="field"><label>Visual style</label><select id="style"><option>3D Cartoon</option><option>3D Cinematic</option><option>2D Cartoon</option><option>Clay Animation</option><option>Anime-inspired</option></select></div>
+            <div class="field"><label>Video length</label><select id="duration"><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></div>
+          </div>
+          <div class="field"><label>Story mood</label><div class="seg" id="moods"><button class="selected" data-mood="Comedy + Mystery + Plot Twist">Comedy + Mystery</button><button data-mood="Horror + Suspense">Horror</button><button data-mood="Drama + Life Lesson">Drama</button><button data-mood="Action + Adventure">Action</button></div></div>
+          <div class="stats"><div class="stat"><b id="statWords">0</b><span>WORDS</span></div><div class="stat"><b id="statScenes">0</b><span>SCENES</span></div><div class="stat"><b id="statDuration">45s</b><span>TARGET</span></div></div>
+        </section>
+        <section class="card" id="characters">
+          <div class="card-head"><div><h3>02 / Character manager</h3><div class="card-sub">Keep your cast consistent across scenes.</div></div><button class="btn small" id="addCharacterBtn">＋ Add</button></div>
+          <div class="character-list" id="characterList"></div>
+          <div class="field"><label>Character consistency tip</label><div class="side-note" style="margin:0">Reuse the same character description in every image or video prompt. V1 stores character profiles; it does not generate finished 3D models.</div></div>
+        </section>
+      </div>
+      <section class="card" id="scenes" style="margin-top:15px">
+        <div class="card-head"><div><h3>03 / Storyboard scenes</h3><div class="card-sub">Edit narration, action, camera direction, and sound for every scene.</div></div><div class="row" style="flex:0 1 auto"><button class="btn small" id="addSceneBtn">＋ Scene</button><button class="btn small" id="copyPromptsBtn">Copy prompts</button></div></div>
+        <div id="sceneList" class="scene-list"><div class="empty"><b>Your storyboard is waiting.</b>Tap “Generate storyboard” to create your first scene plan.</div></div>
+      </section>
+      <section class="card" id="projects" style="margin-top:15px">
+        <div class="card-head"><div><h3>04 / Project files</h3><div class="card-sub">Projects are saved on this device in your browser.</div></div><div class="row" style="flex:0 1 auto"><button class="btn small" id="saveBtn">Save now</button><button class="btn small" id="loadBtn">Load saved</button></div></div>
+        <div class="row"><button class="btn" id="downloadBtn">⇩ Download project JSON</button><button class="btn" id="importBtn">⇧ Import project JSON</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
+        <p class="muted" style="font-size:11px;margin:12px 0 0">Autosave runs in this browser. Download a JSON backup before clearing browser data or switching devices.</p>
+      </section>
+      <div class="footer">NOVA ANIMATE AI V1 • Built for creators • Your stories stay in your browser unless you send them to your configured AI Worker.</div>
+    </main>
+  </div>
 </div>
+<nav class="mobile-tabs"><button class="active" data-target="studio"><span>✦</span>Studio</button><button data-target="scenes"><span>▤</span>Scenes</button><button data-target="characters"><span>♙</span>Cast</button><button data-target="projects"><span>▣</span>Projects</button></nav>
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="settingsModal">
+    <h3>AI connection settings</h3><p>Connect your Cloudflare Worker URL. Keep your Gemini API key on the Worker only—never paste it into this page.</p>
+    <div class="field"><label for="workerUrl">Cloudflare Worker endpoint</label><input class="input" id="workerUrl" placeholder="https://your-worker.your-subdomain.workers.dev/storyboard"></div>
+    <div class="side-note" style="margin:0">If no Worker URL is configured, NOVA uses its built-in local storyboard generator. The local generator does not call an AI model.</div>
+    <div class="modal-actions"><button class="btn" id="closeSettings">Cancel</button><button class="btn primary" id="saveSettings">Save connection</button></div>
+  </div>
+  <div class="modal hidden" id="characterModal">
+    <h3 id="characterModalTitle">Add character</h3><p>Write a stable visual description that can be reused in every scene prompt.</p>
+    <input type="hidden" id="characterId">
+    <div class="field"><label>Name</label><input class="input" id="characterName" placeholder="Berto"></div>
+    <div class="field"><label>Role</label><input class="input" id="characterRole" placeholder="Main hero"></div>
+    <div class="field"><label>Visual description</label><textarea id="characterDescription" rows="3" placeholder="Young Filipino male, short black hair..."></textarea></div>
+    <div class="modal-actions"><button class="btn" id="cancelCharacter">Cancel</button><button class="btn primary" id="saveCharacter">Save character</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const messagesEl=document.getElementById('messages'),welcome=document.getElementById('welcome'),input=document.getElementById('prompt'),sendBtn=document.getElementById('send');
-let history=[];
-function addMessage(role,text){welcome.style.display='none';const el=document.createElement('div');el.className='msg '+role;const label=document.createElement('div');label.className='label';label.textContent=role==='user'?'You':'NOVA AI';const body=document.createElement('div');body.textContent=text;el.append(label,body);messagesEl.appendChild(el);window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});return el}
-function demoReply(q){return "Thanks for trying NOVA AI! This is the Version 1.0 interface running in DEMO MODE.\\n\\nYour message was: “"+q+"”\\n\\nThe chat design is working, but a real AI model has not been connected yet. The next step is to create a small secure backend and connect an eligible free AI API. Never paste a secret API key into this public HTML file.\\n\\nNOVA AI development plan:\\n1. Connect a free model/API where available.\\n2. Add secure server-side API key storage.\\n3. Add conversation memory and chat history.\\n4. Publish the website for Android and PC."}
-function send(){const q=input.value.trim();if(!q)return;addMessage('user',q);history.push({role:'user',content:q});input.value='';input.style.height='auto';sendBtn.disabled=true;const loading=addMessage('assistant','NOVA is preparing a demo response…');setTimeout(()=>{loading.lastChild.textContent=demoReply(q);history.push({role:'assistant',content:loading.lastChild.textContent});sendBtn.disabled=false},450)}
-sendBtn.addEventListener('click',send);
-input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
-input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,150)+'px'});
-document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;send()}));
-function reset(){messagesEl.innerHTML='';history=[];welcome.style.display='block';input.value=''}
-document.getElementById('newChat').addEventListener('click',reset);document.getElementById('clear').addEventListener('click',reset);
+(()=> {
+'use strict';
+const $=id=>document.getElementById(id);
+const STORAGE_KEY='nova_animate_v1_project';
+const SETTINGS_KEY='nova_animate_v1_settings';
+let mood='Comedy + Mystery + Plot Twist';
+let scenes=[];
+let characters=[
+ {id:uid(),name:'Berto',role:'Main hero',description:'Young Filipino male, short black hair, expressive brown eyes, blue shirt, black pants, funny and curious personality. Keep the same face, hairstyle, clothes, and proportions in every scene.'},
+ {id:uid(),name:'Kiko',role:'Best friend',description:'Young Filipino male friend, playful grin, purple hoodie, mischievous energy. Keep character design consistent.'},
+ {id:uid(),name:'Mika',role:'Smart friend',description:'Young Filipino female, ponytail, yellow jacket, observant expression, confident and clever. Keep character design consistent.'}
+];
+function uid(){return 'id-'+Math.random().toString(36).slice(2,10)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2600)}
+function words(s){return (s.trim().match(/\S+/g)||[]).length}
+function project(){return {app:'NOVA ANIMATE AI',version:1,name:$('projectName').value,story:$('storyInput').value,style:$('style').value,duration:$('duration').value,mood,scenes,characters,updatedAt:new Date().toISOString()}}
+function updateStats(){$('wordCount').textContent=words($('storyInput').value)+' words';$('statWords').textContent=words($('storyInput').value);$('statScenes').textContent=scenes.length;$('statDuration').textContent=$('duration').value+'s'}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderCharacters(){
+ const el=$('characterList');
+ if(!characters.length){el.innerHTML='<div class="empty">No characters yet. Add your first character.</div>';return}
+ el.innerHTML=characters.map(c=>`<div class="character"><div class="avatar">♙</div><div class="character-main"><b>${escapeHtml(c.name)} <span class="tag">${escapeHtml(c.role||'Character')}</span></b><p>${escapeHtml(c.description)}</p></div><div class="character-actions"><button class="btn small" data-edit-char="${c.id}" aria-label="Edit ${escapeHtml(c.name)}">Edit</button><button class="btn small danger" data-delete-char="${c.id}" aria-label="Delete ${escapeHtml(c.name)}">×</button></div></div>`).join('');
+}
+function renderScenes(){
+ const el=$('sceneList');
+ if(!scenes.length){el.innerHTML='<div class="empty"><b>Your storyboard is waiting.</b>Tap “Generate storyboard” to create your first scene plan.</div>';updateStats();return}
+ el.innerHTML=scenes.map((s,i)=>`<article class="scene" data-scene="${s.id}"><div class="scene-top"><div><div class="scene-title">SCENE ${String(i+1).padStart(2,'0')} · ${escapeHtml(s.title||'Untitled scene')}</div><div class="scene-meta">${escapeHtml(s.time||'')} · ${escapeHtml(s.shot||'')}</div></div><button class="btn small danger" data-delete-scene="${s.id}">Remove</button></div><div class="field"><label>Narration / dialogue</label><textarea data-field="narration" data-id="${s.id}">${escapeHtml(s.narration||'')}</textarea></div><div class="field"><label>Visual action / image prompt</label><textarea data-field="visual" data-id="${s.id}">${escapeHtml(s.visual||'')}</textarea></div><div class="row"><div class="field"><label>Camera direction</label><input class="input" data-field="camera" data-id="${s.id}" value="${escapeHtml(s.camera||'')}"></div><div class="field"><label>Sound / music</label><input class="input" data-field="sound" data-id="${s.id}" value="${escapeHtml(s.sound||'')}"></div></div><div class="scene-actions"><button class="btn small" data-copy-scene="${s.id}">Copy scene prompt</button></div></article>`).join('');
+ updateStats();
+}
+function localStoryboard(){
+ const story=$('storyInput').value.trim();
+ if(!story){toast('Add a story first.');return}
+ const sentences=story.match(/[^.!?…]+[.!?…]?/g)?.map(x=>x.trim()).filter(Boolean)||[story];
+ const target=Math.max(3,Math.min(8,Math.ceil(Number($('duration').value)/8)));
+ const chunks=[];const per=Math.ceil(sentences.length/target);
+ for(let i=0;i<sentences.length;i+=per)chunks.push(sentences.slice(i,i+per).join(' '));
+ const cast=characters.map(c=>c.name).join(', ')||'Main character';
+ scenes=chunks.map((n,i)=>({id:uid(),title:['Opening hook','The mystery','Rising tension','The reveal','Final twist','Cliffhanger','Aftermath','Next episode'][i]||'Story beat '+(i+1),time:`${Math.round(i*Number($('duration').value)/chunks.length)}–${Math.round((i+1)*Number($('duration').value)/chunks.length)} sec`,shot:['Close-up','Wide shot','Medium shot','Over-the-shoulder','Fast reveal'][i%5],narration:n,visual:`${$('style').value} animation. Show ${cast} acting out this moment: ${n} Keep all character appearances consistent. Vertical 9:16 composition, expressive acting, cinematic lighting, detailed background, no text, no watermark.`,camera:['Slow push-in','Wide establishing shot','Over-the-shoulder shot','Quick cut to reaction','Close-up reveal'][i%5],sound:['Low suspense ambience','Soft room tone','Rising heartbeat','Comedic impact','Mysterious sting'][i%5]}));
+ renderScenes();saveProject(false);toast('Storyboard created in local mode.');
+}
+async function generate(){
+ const story=$('storyInput').value.trim();if(!story){toast('Add a story first.');return}
+ const settings=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');
+ if(!settings.workerUrl){localStoryboard();return}
+ const btn=$('generateBtn');btn.disabled=true;btn.textContent='Generating…';
+ try{
+  const res=await fetch(settings.workerUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({story,style:$('style').value,duration:Number($('duration').value),mood,characters})});
+  if(!res.ok)throw new Error('Worker request failed ('+res.status+').');
+  const data=await res.json();
+  if(!Array.isArray(data.scenes)||!data.scenes.length)throw new Error('The AI response did not contain scenes.');
+  scenes=data.scenes.map(s=>({id:uid(),title:s.title||'Scene',time:s.time||'',shot:s.shot||'',narration:s.narration||'',visual:s.visual||'',camera:s.camera||'',sound:s.sound||''}));
+  renderScenes();saveProject(false);toast('AI storyboard generated!');
+ }catch(e){toast(e.message+' Using local generator.');localStoryboard()}
+ finally{btn.disabled=false;btn.textContent='✦ Generate storyboard'}
+}
+function saveProject(show=true){localStorage.setItem(STORAGE_KEY,JSON.stringify(project()));if(show)toast('Project saved on this device.')}
+function loadProject(){
+ const raw=localStorage.getItem(STORAGE_KEY);if(!raw){toast('No saved project found on this device.');return}
+ try{applyProject(JSON.parse(raw));toast('Saved project loaded.')}catch(e){toast('Could not read saved project.')}
+}
+function applyProject(p){
+ $('projectName').value=p.name||'Untitled project';$('storyInput').value=p.story||'';$('style').value=p.style||'3D Cartoon';$('duration').value=String(p.duration||45);mood=p.mood||mood;scenes=Array.isArray(p.scenes)?p.scenes:[];characters=Array.isArray(p.characters)?p.characters:[];renderCharacters();renderScenes();updateStats();
+ document.querySelectorAll('#moods button').forEach(b=>b.classList.toggle('selected',b.dataset.mood===mood));
+}
+function downloadJSON(){
+ const blob=new Blob([JSON.stringify(project(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(($('projectName').value||'nova-project').replace(/[^a-z0-9-_]+/gi,'-'))+'.json';a.click();URL.revokeObjectURL(a.href);toast('Project JSON downloaded.');
+}
+function copy(text){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>toast('Copied to clipboard.')).catch(()=>toast('Clipboard access unavailable.'))}else toast('Clipboard is unavailable in this browser.')}
+function promptsText(){return scenes.map((s,i)=>`SCENE ${i+1}: ${s.title}\nNARRATION: ${s.narration}\nVISUAL PROMPT: ${s.visual}\nCAMERA: ${s.camera}\nSOUND: ${s.sound}`).join('\n\n')}
+function openModal(id){$('modalBackdrop').classList.add('open');$('settingsModal').classList.toggle('hidden',id!=='settingsModal');$('characterModal').classList.toggle('hidden',id!=='characterModal')}
+function closeModal(){$('modalBackdrop').classList.remove('open')}
+function editCharacter(id){
+ const c=characters.find(x=>x.id===id);$('characterModalTitle').textContent=c?'Edit character':'Add character';$('characterId').value=c?.id||'';$('characterName').value=c?.name||'';$('characterRole').value=c?.role||'';$('characterDescription').value=c?.description||'';openModal('characterModal')
+}
+function updateAPIStatus(){const s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');$('apiStatus').innerHTML=s.workerUrl?'<span class="status-dot"></span>AI Worker configured':'<span class="status-dot"></span>Local mode'}
+$('generateBtn').addEventListener('click',generate);
+$('storyInput').addEventListener('input',()=>{updateStats();clearTimeout(window.novaSaveTimer);window.novaSaveTimer=setTimeout(()=>saveProject(false),700)});
+['projectName','style','duration'].forEach(id=>$(id).addEventListener('change',()=>{updateStats();saveProject(false)}));
+$('moods').addEventListener('click',e=>{const b=e.target.closest('button[data-mood]');if(!b)return;mood=b.dataset.mood;document.querySelectorAll('#moods button').forEach(x=>x.classList.toggle('selected',x===b));saveProject(false)});
+$('sceneList').addEventListener('input',e=>{const id=e.target.dataset.id,field=e.target.dataset.field;if(!id||!field)return;const s=scenes.find(x=>x.id===id);if(s){s[field]=e.target.value;saveProject(false)}});
+$('sceneList').addEventListener('click',e=>{
+ const del=e.target.closest('[data-delete-scene]');if(del){scenes=scenes.filter(s=>s.id!==del.dataset.deleteScene);renderScenes();saveProject(false);return}
+ const cp=e.target.closest('[data-copy-scene]');if(cp){const s=scenes.find(x=>x.id===cp.dataset.copyScene);if(s)copy(`VISUAL: ${s.visual}\nCAMERA: ${s.camera}\nSOUND: ${s.sound}`)}
+});
+$('characterList').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-char]'),del=e.target.closest('[data-delete-char]');if(edit)editCharacter(edit.dataset.editChar);if(del){characters=characters.filter(c=>c.id!==del.dataset.deleteChar);renderCharacters();saveProject(false);toast('Character removed.')}});
+$('addCharacterBtn').addEventListener('click',()=>editCharacter(''));
+$('saveCharacter').addEventListener('click',()=>{const name=$('characterName').value.trim();if(!name){toast('Enter a character name.');return}const id=$('characterId').value;const item={id:id||uid(),name,role:$('characterRole').value.trim(),description:$('characterDescription').value.trim()};if(id)characters=characters.map(c=>c.id===id?item:c);else characters.push(item);renderCharacters();saveProject(false);closeModal();toast('Character saved.')});
+$('cancelCharacter').addEventListener('click',closeModal);
+$('addSceneBtn').addEventListener('click',()=>{scenes.push({id:uid(),title:'New scene',time:'',shot:'',narration:'',visual:$('style').value+' animation, vertical 9:16 composition, consistent characters.',camera:'',sound:''});renderScenes();saveProject(false)});
+$('copyPromptsBtn').addEventListener('click',()=>scenes.length?copy(promptsText()):toast('Generate scenes first.'));
+$('saveBtn').addEventListener('click',()=>saveProject(true));$('loadBtn').addEventListener('click',loadProject);$('downloadBtn').addEventListener('click',downloadJSON);$('exportBtn').addEventListener('click',downloadJSON);
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());if(!p||typeof p!=='object')throw 0;applyProject(p);saveProject(false);toast('Project imported.')}catch(_){toast('Invalid project JSON file.')}e.target.value=''});
+$('newProjectBtn').addEventListener('click',()=>{if(!confirm('Start a new project? Download your current project first if you need a backup.'))return;$('projectName').value='Untitled animation';$('storyInput').value='';scenes=[];renderScenes();updateStats();saveProject(false);toast('New project ready.')});
+$('settingsBtn').addEventListener('click',()=>{const s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');$('workerUrl').value=s.workerUrl||'';openModal('settingsModal')});
+$('closeSettings').addEventListener('click',closeModal);
+$('saveSettings').addEventListener('click',()=>{const url=$('workerUrl').value.trim();if(url&&!/^https:\/\/.+/i.test(url)){toast('Worker URL must start with https://');return}localStorage.setItem(SETTINGS_KEY,JSON.stringify({workerUrl:url}));updateAPIStatus();closeModal();toast('Connection settings saved.')});
+$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal()});
+document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.target;document.getElementById(target)?.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('[data-target]').forEach(x=>x.classList.toggle('active',x.dataset.target===target))}));
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveProject(true)}if(e.key==='Escape')closeModal()});
+const saved=localStorage.getItem(STORAGE_KEY);if(saved){try{applyProject(JSON.parse(saved))}catch(_){renderCharacters();renderScenes()}}else{renderCharacters();renderScenes()}updateStats();updateAPIStatus();
+})();
 </script>
 </body>
 </html>
